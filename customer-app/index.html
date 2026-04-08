@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SendMe — Order</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">Send<span>Me</span></div>
+      <div class="tagline">Errands done. You stay home.</div>
+    </header>
+
+    <!-- ORDER FORM -->
+    <section id="orderSection">
+      <div class="hero">
+        <h2>What can we run for you?</h2>
+        <p>Groceries, parcels, takeaways — anywhere in Joburg.</p>
+      </div>
+
+      <p class="section-label">Select a service</p>
+      <div class="service-grid">
+        <button class="service-card active" data-service="Groceries">🛒<br>Groceries</button>
+        <button class="service-card" data-service="Parcel">📦<br>Parcel</button>
+        <button class="service-card" data-service="Takeaway">🍱<br>Takeaway</button>
+        <button class="service-card" data-service="Pharmacy">💊<br>Pharmacy</button>
+        <button class="service-card" data-service="Hardware">🔧<br>Hardware</button>
+        <button class="service-card" data-service="Other">✨<br>Other</button>
+      </div>
+
+      <div class="card">
+        <h3>Pickup details</h3>
+        <label>Store / pickup address</label>
+        <input type="text" id="pickup" placeholder="e.g. Pick n Pay, Sandton City"/>
+        <label>Instructions / item list</label>
+        <textarea id="instructions" placeholder="e.g. 2x milk, bread, apples..."></textarea>
+      </div>
+
+      <div class="card">
+        <h3>Delivery details</h3>
+        <label>Your address</label>
+        <input type="text" id="dropoff" placeholder="12 Rose Street, Randburg"/>
+        <div class="row">
+          <div>
+            <label>Your name</label>
+            <input type="text" id="custName" placeholder="Thabo"/>
+          </div>
+          <div>
+            <label>Phone</label>
+            <input type="tel" id="custPhone" placeholder="071 000 0000"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Vehicle</h3>
+        <div class="vehicle-row">
+          <button class="vehicle-btn active" data-vehicle="car" data-fare="79">🚗 Private car<br><small>Small items</small></button>
+          <button class="vehicle-btn" data-vehicle="bakkie" data-fare="129">🛻 Bakkie<br><small>Bulk / large</small></button>
+        </div>
+        <label>Urgency</label>
+        <select id="urgency">
+          <option value="0">Standard (60–90 min)</option>
+          <option value="30">Express (30–45 min) +R30</option>
+        </select>
+        <label style="margin-top:14px">Payment method</label>
+        <select id="payment">
+          <option value="cash">Cash on delivery</option>
+          <option value="card">Card (Yoco)</option>
+        </select>
+      </div>
+
+      <div class="price-box">
+        <div class="price-row"><span>Base fare</span><span id="dispBase">R79</span></div>
+        <div class="price-row"><span>Distance</span><span id="dispDist">R25</span></div>
+        <div class="price-row"><span>Urgency</span><span id="dispUrg">R0</span></div>
+        <div class="price-row total"><span>Estimated total</span><span id="dispTotal">R104</span></div>
+      </div>
+
+      <button class="btn-primary" id="placeBtn">Place order</button>
+      <p id="orderError" class="error-msg"></p>
+    </section>
+
+    <!-- TRACKING -->
+    <section id="trackSection" class="hidden">
+      <div class="card">
+        <div class="track-head">
+          <div>
+            <div class="order-id" id="trackId">SM-XXXXXX</div>
+            <div class="muted" id="trackService">Groceries • Bakkie</div>
+          </div>
+          <span class="badge" id="trackBadge">Pending</span>
+        </div>
+
+        <div class="steps" id="steps">
+          <div class="step" id="step-pending">
+            <div class="dot done"></div>
+            <div class="step-info"><div class="step-label">Order placed</div><div class="step-time" id="t-pending"></div></div>
+          </div>
+          <div class="step" id="step-assigned">
+            <div class="dot" id="d-assigned"></div>
+            <div class="step-info"><div class="step-label">Driver assigned</div><div class="step-time" id="t-assigned">Waiting...</div></div>
+          </div>
+          <div class="step" id="step-at_pickup">
+            <div class="dot" id="d-at_pickup"></div>
+            <div class="step-info"><div class="step-label">At pickup</div><div class="step-time" id="t-at_pickup">Pending</div></div>
+          </div>
+          <div class="step" id="step-in_transit">
+            <div class="dot" id="d-in_transit"></div>
+            <div class="step-info"><div class="step-label">On the way to you</div><div class="step-time" id="t-in_transit">Pending</div></div>
+          </div>
+          <div class="step" id="step-delivered">
+            <div class="dot" id="d-delivered"></div>
+            <div class="step-info"><div class="step-label">Delivered</div><div class="step-time" id="t-delivered">Pending</div></div>
+          </div>
+        </div>
+
+        <div class="driver-row hidden" id="driverCard">
+          <div class="avatar" id="driverAvatar">TM</div>
+          <div>
+            <div class="driver-name" id="driverName">Thabo M.</div>
+            <div class="muted" id="driverVehicle">🛻 Bakkie · GP 12-34 AB</div>
+          </div>
+          <div class="rating">⭐ 4.9</div>
+        </div>
+
+        <div id="cancelSection">
+          <button class="btn-cancel" id="cancelBtn">Cancel order</button>
+          <p id="cancelMsg" class="muted" style="margin-top:8px;font-size:13px;"></p>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="newOrderBtn" style="margin-top:1rem">Place another order</button>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

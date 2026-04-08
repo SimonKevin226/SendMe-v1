@@ -1,0 +1,62 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a1a; }
+
+.app { max-width: 480px; margin: 0 auto; padding: 1rem; }
+.hidden { display: none !important; }
+
+.header { display: flex; justify-content: space-between; align-items: flex-end; padding: 1rem 0 1.5rem; }
+.logo { font-size: 22px; font-weight: 600; color: #1a1a1a; }
+.logo span { color: #1D9E75; }
+.tagline { font-size: 12px; color: #888; }
+
+.hero { background: #E1F5EE; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+.hero h2 { font-size: 17px; font-weight: 600; color: #085041; margin-bottom: 4px; }
+.hero p { font-size: 13px; color: #0F6E56; }
+
+.section-label { font-size: 12px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+
+.service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1.25rem; }
+.service-card { background: #fff; border: 1px solid #e8e6e0; border-radius: 10px; padding: 12px 8px; font-size: 13px; font-weight: 500; cursor: pointer; line-height: 1.5; }
+.service-card.active { border: 2px solid #1D9E75; background: #E1F5EE; color: #085041; }
+
+.card { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+.card h3 { font-size: 14px; font-weight: 600; margin-bottom: .9rem; }
+label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; margin-top: 10px; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #e0ddd6; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; color: #1a1a1a; }
+textarea { height: 66px; resize: none; line-height: 1.5; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.vehicle-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.vehicle-btn { flex: 1; padding: 10px; border: 1px solid #e0ddd6; border-radius: 8px; background: #fff; font-size: 12px; font-weight: 500; cursor: pointer; line-height: 1.5; }
+.vehicle-btn.active { border: 2px solid #1D9E75; background: #E1F5EE; color: #085041; }
+.vehicle-btn small { font-weight: 400; color: inherit; opacity: .8; }
+
+.price-box { background: #f5f5f3; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+.price-row { display: flex; justify-content: space-between; font-size: 14px; color: #666; margin-bottom: 5px; }
+.price-row.total { color: #1a1a1a; font-weight: 600; font-size: 15px; border-top: 1px solid #e8e6e0; padding-top: 8px; margin-top: 4px; }
+
+.btn-primary { width: 100%; padding: 14px; background: #1D9E75; border: none; border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.btn-primary:active { transform: scale(.98); }
+.btn-cancel { width: 100%; padding: 12px; background: #fff; border: 1px solid #e24b4a; border-radius: 10px; color: #a32d2d; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; margin-top: 1rem; }
+.error-msg { color: #a32d2d; font-size: 13px; margin-top: 8px; text-align: center; }
+
+/* Tracking */
+.track-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; }
+.order-id { font-size: 16px; font-weight: 600; }
+.muted { font-size: 12px; color: #888; margin-top: 2px; }
+.badge { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 8px; background: #E1F5EE; color: #0F6E56; }
+.badge.delivered { background: #EAF3DE; color: #3B6D11; }
+.badge.cancelled { background: #FCEBEB; color: #a32d2d; }
+
+.steps { margin-bottom: 1.25rem; }
+.step { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #ccc; background: #fff; flex-shrink: 0; margin-top: 2px; }
+.dot.done { background: #1D9E75; border-color: #1D9E75; }
+.dot.active { border-color: #1D9E75; background: #E1F5EE; }
+.step-label { font-size: 14px; font-weight: 500; }
+.step-time { font-size: 12px; color: #888; margin-top: 2px; }
+
+.driver-row { display: flex; align-items: center; gap: 12px; background: #f5f5f3; border-radius: 10px; padding: 12px; margin-bottom: 1rem; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: #9FE1CB; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #085041; flex-shrink: 0; }
+.driver-name { font-size: 14px; font-weight: 500; }
+.rating { margin-left: auto; font-size: 13px; color: #666; }

@@ -1,0 +1,87 @@
+{
+  "orders": [
+    {
+      "id": "SM-X3MXWI",
+      "customer_name": "Goodness Dladla",
+      "customer_phone": "0795980821",
+      "service_type": "Takeaway",
+      "pickup_address": "kfc ,leeuwfontein crossing",
+      "dropoff_address": "Moganyaka A",
+      "instructions": "mini loaf and bucket for one ",
+      "vehicle": "car",
+      "payment_method": "cash",
+      "urgency": "standard",
+      "base_fare": 79,
+      "distance_fee": 35,
+      "urgency_fee": 0,
+      "total_price": 114,
+      "status": "delivered",
+      "driver_name": "Thabo M.",
+      "driver_vehicle": "🛻 Bakkie · GP 12-34 AB",
+      "created_at": "2026-04-08T21:41:29.198Z",
+      "updated_at": "2026-04-08T21:44:54.379Z"
+    },
+    {
+      "id": "SM-32JOA1",
+      "customer_name": "Goodness Dladla",
+      "customer_phone": "0795980821",
+      "service_type": "Takeaway",
+      "pickup_address": "kfc ,leeuwfontein crossing",
+      "dropoff_address": "Moganyaka A",
+      "instructions": "mini loaf and bucket for one ",
+      "vehicle": "car",
+      "payment_method": "cash",
+      "urgency": "standard",
+      "base_fare": 79,
+      "distance_fee": 35,
+      "urgency_fee": 0,
+      "total_price": 114,
+      "status": "pending",
+      "driver_name": null,
+      "driver_vehicle": null,
+      "created_at": "2026-04-08T21:45:22.034Z",
+      "updated_at": "2026-04-08T21:45:22.034Z"
+    },
+    {
+      "id": "SM-BREG16",
+      "customer_name": "Goodness Dladla",
+      "customer_phone": "0795980821",
+      "service_type": "Takeaway",
+      "pickup_address": "kfc ,leeuwfontein crossing",
+      "dropoff_address": "Moganyaka A",
+      "instructions": "mini loaf and bucket for one ",
+      "vehicle": "car",
+      "payment_method": "card",
+      "urgency": "express",
+      "base_fare": 79,
+      "distance_fee": 35,
+      "urgency_fee": 30,
+      "total_price": 144,
+      "status": "pending",
+      "driver_name": null,
+      "driver_vehicle": null,
+      "created_at": "2026-04-08T21:45:46.473Z",
+      "updated_at": "2026-04-08T21:45:46.473Z"
+    }
+  ],
+  "drivers": [
+    {
+      "id": "driver-001",
+      "name": "Thabo M.",
+      "phone": "071-000-0001",
+      "vehicle_type": "bakkie",
+      "plate": "GP 12-34 AB",
+      "status": "available",
+      "total_earnings": 0
+    },
+    {
+      "id": "driver-002",
+      "name": "Sipho K.",
+      "phone": "082-000-0002",
+      "vehicle_type": "car",
+      "plate": "GP 56-78 CD",
+      "status": "available",
+      "total_earnings": 0
+    }
+  ]
+}
